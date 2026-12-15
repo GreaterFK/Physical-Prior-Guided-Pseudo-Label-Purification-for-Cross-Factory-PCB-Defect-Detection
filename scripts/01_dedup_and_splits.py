@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(os.environ.get("PPGST_ROOT", "."))
-EXP_ROOT = ROOT / "RouteK_B_CrossFactory"
+EXP_ROOT = ROOT / "RouteK_B_Ablation"
 DATA_ROOT = EXP_ROOT / "data"
 CFG_ROOT = EXP_ROOT / "configs"
 NOTE_ROOT = EXP_ROOT / "notes"

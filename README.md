@@ -42,6 +42,8 @@ Official codebase for **PPG-ST**, an offline, training-free physical-prior pseud
 │   ├── 08_cross_detector_yolov8n.py     # Cross-detector generalization (YOLOv8n)
 │   ├── 09_cross_scale_yolo11s.py        # Cross-scale anti-degradation (YOLO11s)
 │   ├── 10_fasterrcnn_cross_paradigm.py  # Two-stage Faster R-CNN cross-paradigm check
+│   ├── 10b_fasterrcnn_v2_official_eval.py # Faster R-CNN official AP50 v2 evaluation
+│   ├── 11a_reverse_phase1_source_diag.py# Reverse transfer phase-1 low-trigger source audit
 │   ├── 11_reverse_safety_audit.py       # Reverse transfer safety audit (DsPCBSD+ -> PCB-IND)
 │   └── 12_official_ap_v2_audit.py       # Unified Ultralytics 8.4.202 official AP50 re-evaluation
 ├── requirements.txt

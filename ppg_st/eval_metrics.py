@@ -30,18 +30,21 @@ def box_iou_matrix(boxes1: np.ndarray, boxes2: np.ndarray) -> np.ndarray:
     return inter / (a1 + a2 - inter + 1e-9)
 
 
+_TRAPZ = getattr(np, "trapezoid", np.trapz)
+
+
 def compute_ap_ultralytics(recall: np.ndarray, precision: np.ndarray) -> float:
     """
     101-point interpolated AP matching Ultralytics 8.4.202 `compute_ap`.
-    Includes sentinel (recall[-1], 0.0) so precision drops vertically after max recall.
+    Includes dual end sentinels ([recall[-1], 1.0], [0.0, 0.0]) so precision drops vertically after max recall.
     """
     if len(recall) == 0:
         return 0.0
-    mrec = np.concatenate(([0.0], recall, [min(recall[-1] + 1e-3, 1.0)]))
-    mpre = np.concatenate(([1.0], precision, [0.0]))
+    mrec = np.concatenate(([0.0], recall, [recall[-1] if len(recall) else 1.0], [1.0]))
+    mpre = np.concatenate(([1.0], precision, [0.0], [0.0]))
     mpre = np.flip(np.maximum.accumulate(np.flip(mpre)))
     x = np.linspace(0, 1, 101)
-    return float(np.trapz(np.interp(x, mrec, mpre), x))
+    return float(_TRAPZ(np.interp(x, mrec, mpre), x))
 
 
 def compute_p1_p2_ap(

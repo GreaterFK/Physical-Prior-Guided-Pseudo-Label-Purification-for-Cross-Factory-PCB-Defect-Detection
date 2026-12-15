@@ -11,11 +11,11 @@ import torch
 from ultralytics import YOLO
 
 ROOT = Path(os.environ.get("PPGST_ROOT", "."))
-OUT_DIR = ROOT / "RouteK_B_CrossFactory" / "metrics" / "narrow1_physics_gate"
+OUT_DIR = ROOT / "RouteK_B_Ablation" / "metrics" / "narrow1_physics_gate"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-DEV_IMG_DIR = ROOT / "RouteK_B_CrossFactory" / "data" / "dspcb_dev_diag" / "images"
-DEV_LBL_DIR = ROOT / "RouteK_B_CrossFactory" / "data" / "dspcb_dev_diag" / "labels"
+DEV_IMG_DIR = ROOT / "RouteK_B_Ablation" / "data" / "dspcb_dev_diag" / "images"
+DEV_LBL_DIR = ROOT / "RouteK_B_Ablation" / "data" / "dspcb_dev_diag" / "labels"
 
 FULL_MODELS = {
     42: ROOT / "RouteK_V2" / "runs" / "bd_b100_full_s42" / "weights" / "best.pt",

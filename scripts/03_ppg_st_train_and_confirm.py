@@ -16,7 +16,7 @@ import torch
 from ultralytics import YOLO
 
 ROOT = Path(os.environ.get("PPGST_ROOT", "."))
-EXP_ROOT = ROOT / "RouteK_B_CrossFactory"
+EXP_ROOT = ROOT / "RouteK_B_Ablation"
 DATA_ROOT = EXP_ROOT / "data"
 CFG_ROOT = EXP_ROOT / "configs"
 RUNS_ROOT = EXP_ROOT / "runs"
