@@ -1,0 +1,39 @@
+# Frozen Configuration for PPG-ST (Physical-Prior-Guided Self-Training)
+# All thresholds are calibrated once on dev_diag and kept strictly frozen across
+# all sealed tests, cross-detector/scale runs, and reverse-transfer audits.
+
+# 1. Canonical Shared Core-4 Classes
+core4_classes:
+  0: mouse_bite        # PCB-IND: 0 (mouse_bite)      <-> DsPCBSD+: 4 (MB)
+  1: spurious_copper   # PCB-IND: 3 (spurious_copper) <-> DsPCBSD+: 2 (SC)
+  2: short             # PCB-IND: 6 (short)           <-> DsPCBSD+: 0 (SH)
+  3: open              # PCB-IND: 7 (open)            <-> DsPCBSD+: 3 (OP)
+
+# 2. Candidate Confidence & Frozen Tri-Prior Screening Thresholds
+screening:
+  tau_conf: 0.50       # Source-teacher candidate confidence threshold
+  tau_hole: 0.55       # MB drill-hole proximity threshold: keep if S_hole(b) < tau_hole
+  tau_att: 4.50        # SC copper-attachment log-area ratio threshold: keep if S_att(b) < tau_att
+  tau_dE: 22.0         # SC Lab relative chroma deviation threshold: keep if dE_ab(b) < tau_dE
+  pass_through: [short, open]
+
+# 3. 1:1 Source Replay Self-Training
+self_training:
+  epochs: 10
+  imgsz: 640
+  lr0: 0.002
+  mosaic: 0.0
+  source_replay_total: 1500
+  source_replay_core4_pos: 1000
+  source_replay_hard_neg: 500
+  seeds: [42, 1024, 2026]
+
+# 4. Deduplication & Unified Official Evaluation Protocol (Ultralytics 8.4.202 Parity)
+evaluation:
+  dhash_hamming_max: 4
+  eval_conf: 0.001
+  nms_iou: 0.60
+  tp_iou: 0.50
+  p2_ignore_unmapped_iou: 0.10
+  det_contam_conf: 0.50
+  recall_conf: 0.25
